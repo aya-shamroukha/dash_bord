@@ -27,7 +27,6 @@ class _UserPageState extends State<UserPage> {
   final _editEmailController = TextEditingController();
   String? _editSelectedRole;
 
-  // ✅ تعريف القائمة في State
   List<GetAllUsersModel> _users = [];
 
   @override
@@ -68,80 +67,7 @@ class _UserPageState extends State<UserPage> {
                       context: context,
                       builder: (context) => AlertDialog(
                         title: const Text("إضافة مستخدم جديد"),
-                        content: Form(
-                          key: _addFormKey,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              TextFormField(
-                                controller: _addNameController,
-                                decoration:
-                                    const InputDecoration(labelText: "الاسم"),
-                                validator: (value) {
-                                  if (value == null || value.trim().isEmpty) {
-                                    return 'الرجاء إدخال الاسم';
-                                  }
-                                  return null;
-                                },
-                              ),
-                              TextFormField(
-                                controller: _addEmailController,
-                                decoration: const InputDecoration(
-                                    labelText: "البريد الإلكتروني"),
-                                validator: (value) {
-                                  if (value == null || value.trim().isEmpty) {
-                                    return 'الرجاء إدخال البريد الإلكتروني';
-                                  }
-                                  if (!value.contains('@')) {
-                                    return 'البريد الإلكتروني يجب أن يحتوي على @';
-                                  }
-                                  return null;
-                                },
-                              ),
-                              TextFormField(
-                                controller: _addPasswordController,
-                                decoration: const InputDecoration(
-                                    labelText: "كلمة المرور"),
-                                obscureText: true,
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'الرجاء إدخال كلمة المرور';
-                                  }
-                                  return null;
-                                },
-                              ),
-                              const SizedBox(height: 10),
-                              DropdownButtonFormField<String>(
-                                value: _addSelectedRole,
-                                items: const [
-                                  DropdownMenuItem(
-                                    value: 'client',
-                                    child: Text("مستخدم"),
-                                  ),
-                                  DropdownMenuItem(
-                                    value: 'chef',
-                                    child: Text("طباخ"),
-                                  ),
-                                ],
-                                onChanged: (value) {
-                                  setState(() {
-                                    _addSelectedRole = value;
-                                  });
-                                },
-                                decoration: const InputDecoration(
-                                  labelText: "نوع الحساب",
-                                  border: OutlineInputBorder(),
-                                ),
-                                validator: (value) {
-                                  if (value == null) {
-                                    return 'الرجاء اختيار نوع الحساب';
-                                  }
-                                  return null;
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
+                        content: DialogForAddUser(),
                         actions: [
                           TextButton(
                             onPressed: () => Navigator.pop(context),
@@ -210,7 +136,6 @@ class _UserPageState extends State<UserPage> {
             const SizedBox(height: 20),
             BlocConsumer<UsersBloc, UsersState>(
               listener: (context, state) {
-                // ✅ تحديث قائمة _users هنا
                 if (state is GetAllUserSuccessState) {
                   setState(() {
                     _users = state.getuser;
@@ -223,12 +148,10 @@ class _UserPageState extends State<UserPage> {
                     state is AddUserSuccessState ||
                     state is UpdateUserSuccessState ||
                     state is ChangeUserStatusSuccessState) {
-                  // ✅ إعادة جلب البيانات بعد نجاح أي عملية
                   context.read<UsersBloc>().add(GetAllUserEvent());
                 }
               },
               builder: (context, state) {
-                // عرض مؤشر التحميل في حالة التحميل
                 if (state is GetAllUserLoadingState ||
                     state is SearchUserLoadingState ||
                     state is DeleteUserLoadingState ||
@@ -240,7 +163,6 @@ class _UserPageState extends State<UserPage> {
                   ));
                 }
 
-                // ✅ استخدام القائمة المخزنة في _users
                 if (_users.isEmpty) {
                   return const Center(
                     child: Text('لا يوجد مستخدمين أو نتائج بحث.',
@@ -306,6 +228,7 @@ class _UserPageState extends State<UserPage> {
                                     ),
                                   ),
                                 ),
+                                //!for update
                                 DataCell(
                                   Row(
                                     children: [
@@ -343,9 +266,9 @@ class _UserPageState extends State<UserPage> {
                                 ),
                               ]
                             : [
-                                DataCell(Text(user.name ?? 'N/A')),
-                                DataCell(Text(user.email ?? 'N/A')),
-                                DataCell(Text(user.role_name ?? 'N/A')),
+                                DataCell(Text(user.name)),
+                                DataCell(Text(user.email)),
+                                DataCell(Text(user.role_name)),
                                 DataCell(
                                   Text(
                                     user.is_blocked == 0 ? 'نشط' : 'محظور',
@@ -368,13 +291,14 @@ class _UserPageState extends State<UserPage> {
                                           setState(() {
                                             _editingUserId = user.id;
                                             _editNameController.text =
-                                                user.name ?? '';
+                                                user.name;
                                             _editEmailController.text =
-                                                user.email ?? '';
+                                                user.email;
                                             _editSelectedRole = user.role_name;
                                           });
                                         },
                                       ),
+                                      //!forBlocked
                                       IconButton(
                                         icon: Icon(
                                           user.is_blocked == 0
@@ -393,6 +317,7 @@ class _UserPageState extends State<UserPage> {
                                                   id: user.id));
                                         },
                                       ),
+                                      //!for delete
                                       IconButton(
                                         icon: const Icon(Icons.delete,
                                             color: Colors.red),
@@ -446,6 +371,80 @@ class _UserPageState extends State<UserPage> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Form DialogForAddUser() {
+    return Form(
+      key: _addFormKey,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextFormField(
+            controller: _addNameController,
+            decoration: const InputDecoration(labelText: "الاسم"),
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) {
+                return 'الرجاء إدخال الاسم';
+              }
+              return null;
+            },
+          ),
+          TextFormField(
+            controller: _addEmailController,
+            decoration: const InputDecoration(labelText: "البريد الإلكتروني"),
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) {
+                return 'الرجاء إدخال البريد الإلكتروني';
+              }
+              if (!value.contains('@')) {
+                return 'البريد الإلكتروني يجب أن يحتوي على @';
+              }
+              return null;
+            },
+          ),
+          TextFormField(
+            controller: _addPasswordController,
+            decoration: const InputDecoration(labelText: "كلمة المرور"),
+            obscureText: true,
+            validator: (value) {
+              if (value == null || value.isEmpty) {
+                return 'الرجاء إدخال كلمة المرور';
+              }
+              return null;
+            },
+          ),
+          const SizedBox(height: 10),
+          DropdownButtonFormField<String>(
+            value: _addSelectedRole,
+            items: const [
+              DropdownMenuItem(
+                value: 'client',
+                child: Text("مستخدم"),
+              ),
+              DropdownMenuItem(
+                value: 'chef',
+                child: Text("طباخ"),
+              ),
+            ],
+            onChanged: (value) {
+              setState(() {
+                _addSelectedRole = value;
+              });
+            },
+            decoration: const InputDecoration(
+              labelText: "نوع الحساب",
+              border: OutlineInputBorder(),
+            ),
+            validator: (value) {
+              if (value == null) {
+                return 'الرجاء اختيار نوع الحساب';
+              }
+              return null;
+            },
+          ),
+        ],
       ),
     );
   }
