@@ -1,5 +1,5 @@
 import 'package:dash_bord/domain/model/user/user_model.dart';
-import 'package:dash_bord/feature/user/bloc/bloc/users_state.dart';
+import 'package:dash_bord/feature/user/bloc/user_bloc/users_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

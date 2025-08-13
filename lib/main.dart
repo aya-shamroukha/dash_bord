@@ -1,5 +1,5 @@
-import 'package:dash_bord/feature/user/bloc/bloc/users_bloc.dart';
-import 'package:dash_bord/feature/user/bloc/bloc/users_event.dart';
+import 'package:dash_bord/feature/user/bloc/user_bloc/users_bloc.dart';
+import 'package:dash_bord/feature/user/bloc/user_bloc/users_event.dart';
 import 'package:dash_bord/feature/user/screen/user_screen.dart';
 import 'package:dash_bord/domain/service/user_service.dart';
 import 'package:flutter/material.dart';
