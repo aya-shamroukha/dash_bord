@@ -16,7 +16,7 @@ class GetAllUserFieldState extends UsersState {
 }
 
 class GetAllUserLoadingState extends UsersState {}
-
+//!for search
 class SearchUserSuccessState extends UsersState {
   final List<GetAllUsersModel> getuser;
 
@@ -30,25 +30,25 @@ class SearchUserFieldState extends UsersState {
 }
 
 class SearchUserLoadingState extends UsersState {}
-
+//!for change
 class ChangeUserStatusLoadingState extends UsersState {}
 
 class ChangeUserStatusSuccessState extends UsersState {}
 
 class ChangeUserStatusFieldState extends UsersState {}
-
+//!for delete
 class DeleteUserLoadingState extends UsersState {}
 
 class DeleteUserSuccessState extends UsersState {}
 
 class DeleteUserFieldState extends UsersState {}
-
+//!for add
 class AddUserLoadingState extends UsersState {}
 
 class AddUserSuccessState extends UsersState {}
 
 class AddUserFieldState extends UsersState {}
-
+//!for update
 class UpdateUserLoadingState extends UsersState {}
 
 class UpdateUserSuccessState extends UsersState {}

@@ -1,4 +1,4 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
+// ignore_for_file: public_member_api_docs, sort_constructors_first, non_constant_identifier_names
 import 'dart:convert';
 
 class GetAllUsersModel {
@@ -31,7 +31,7 @@ class GetAllUsersModel {
     String? device_token,
     String? created_at,
     String? updated_at,
-    dynamic? is_blocked,
+    dynamic is_blocked,
     String? role_name,
   }) {
     return GetAllUsersModel(
