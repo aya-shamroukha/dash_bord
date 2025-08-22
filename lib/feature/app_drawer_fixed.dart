@@ -11,13 +11,16 @@ class _DrawerItem {
 
 final _drawerItems = [
   const _DrawerItem(
-      icon: Icons.people, title: 'إدارة المستخدمين', route: '/users'),
+      icon: Icons.dashboard, title: 'لوحة التحكم', route: '/dash'),
   const _DrawerItem(
-      icon: Icons.fastfood, title: 'إدارة الطلبات', route: '/order'),
+      icon: Icons.people, title: 'إدارة المستخدمين', route: '/users'),
   const _DrawerItem(
       icon: Icons.restaurant, title: 'المطابخ', route: '/kitchen'),
   const _DrawerItem(
-      icon: Icons.dashboard, title: 'لوحة التحكم', route: '/dash'),
+      icon: Icons.fastfood, title: 'إدارة الطلبات', route: '/order'),
+        const _DrawerItem(
+      icon: Icons.logout, title: 'تسجيل الخروج', route: '/logout'),
+
 ];
 
 class AppDrawer extends StatelessWidget {

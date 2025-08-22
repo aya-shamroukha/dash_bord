@@ -1,3 +1,6 @@
+import 'package:dash_bord/domain/service/auth_service.dart' show initgetit;
+import 'package:dash_bord/feature/auth/bloc/login_bloc.dart';
+import 'package:dash_bord/feature/auth/screen/login_screen.dart';
 import 'package:dash_bord/feature/kitchen/bloc/kitchen_bloc.dart';
 import 'package:dash_bord/feature/kitchen/bloc/kitchen_event.dart';
 import 'package:dash_bord/feature/kitchen/screen/Kitchen_screen.dart';
@@ -13,7 +16,10 @@ import 'package:dash_bord/feature/user/screen/user_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-void main() {
+import 'feature/auth/screen/logout_screen.dart';
+
+void main()async {
+  await initgetit();
   runApp(MultiBlocProvider(
     providers: [
       BlocProvider(
@@ -28,6 +34,9 @@ void main() {
        BlocProvider(
         create: (context) => MainDashBloc()..add(GetMainDashEvent()),
       ),
+       BlocProvider(
+        create: (context) => LoginBloc(),
+      ),
     ],
     child: const MyApp(),
   ));
@@ -41,12 +50,14 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: '/users',
+      initialRoute: '/login',
       routes: {
         '/users': (context) => const UserPage(),
         '/order': (context) => const OrdersPage(),
         '/kitchen': (context) => const KitchenPage(),
-        '/dash': (context) =>  Dash_main()
+        '/dash': (context) =>  Dash_main(),
+         '/login': (context) =>  Login_page(),
+         '/logout': (context) =>  LogoutConfirmationPage(),
       },
     );
   }
